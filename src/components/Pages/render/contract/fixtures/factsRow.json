@@ -1,0 +1,16 @@
+{
+  "section": {
+    "type": "factsRow",
+    "items": [
+      {
+        "label": "Time",
+        "text": "4 h"
+      },
+      {
+        "text": "4–12"
+      }
+    ]
+  },
+  "text": "Time 4 h 4–12",
+  "links": []
+}

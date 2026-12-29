@@ -1,0 +1,13 @@
+{
+  "section": {
+    "type": "image",
+    "imageUrl": "/brand/shot.jpg",
+    "alt": "The member's library",
+    "caption": "The library on a phone",
+    "appearance": {
+      "width": "narrow"
+    }
+  },
+  "text": "The library on a phone",
+  "links": []
+}

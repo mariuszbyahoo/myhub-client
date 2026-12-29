@@ -1,0 +1,53 @@
+{
+  "section": {
+    "type": "inquiryForm",
+    "anchorId": "signup",
+    "mode": "internal",
+    "heading": "Sign up",
+    "intro": "We answer.",
+    "fields": {
+      "fullName": {
+        "enabled": true,
+        "label": "Name"
+      },
+      "company": {
+        "enabled": false,
+        "label": "Company"
+      },
+      "email": {
+        "enabled": true,
+        "label": "E-mail"
+      },
+      "phone": {
+        "enabled": false
+      },
+      "location": {
+        "enabled": false
+      },
+      "peopleCount": {
+        "enabled": true,
+        "label": "People"
+      },
+      "audience": {
+        "enabled": true,
+        "label": "For whom",
+        "options": [
+          "Group",
+          "Company"
+        ]
+      },
+      "combineWith": {
+        "enabled": false
+      },
+      "message": {
+        "enabled": true,
+        "label": "Message"
+      }
+    },
+    "consentText": "I agree",
+    "submitLabel": "SEND",
+    "successText": "Thanks"
+  },
+  "text": "Sign up We answer. Name * E-mail * People For whom — choose — Group Company Message I agree * SEND",
+  "links": []
+}

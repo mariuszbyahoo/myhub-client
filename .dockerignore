@@ -1,0 +1,10 @@
+# Keep the build context minimal AND guarantee the e2e suite never enters the app image.
+# The Dockerfile only builds src/ -> build/; e2e/ (Playwright tests) must never be copied.
+node_modules
+build
+e2e
+.git
+.gitignore
+Dockerfile
+.dockerignore
+npm-debug.log

@@ -1,0 +1,72 @@
+{
+  "pl": {
+    "lessons": [
+      "lekcja",
+      "lekcje",
+      "lekcji"
+    ],
+    "parts": [
+      "część",
+      "części",
+      "części"
+    ],
+    "hours": "godz.",
+    "minutes": "min",
+    "freePreview": "Darmowy podgląd",
+    "regularPrice": "Cena regularna",
+    "lowestPrice": "Najniższa cena z 30 dni przed obniżką",
+    "minPeople": "min. {n} os.",
+    "choose": "— wybierz —",
+    "formInvalid": "Popraw zaznaczone pola.",
+    "sendFailed": "Nie udało się wysłać formularza. Spróbuj ponownie.",
+    "tooMany": "Za dużo prób. Spróbuj ponownie później.",
+    "errors": {
+      "required": "To pole jest wymagane.",
+      "tooLong": "Tekst jest za długi.",
+      "email": "Podaj poprawny adres e-mail.",
+      "number": "Podaj liczbę od 1 do 1000.",
+      "option": "Wybierz jedną z opcji.",
+      "consent": "Zgoda jest wymagana."
+    },
+    "mailSubject": "Nowe zapytanie: {page}",
+    "mailIntro": "Ktoś wysłał formularz na stronie „{page}”.",
+    "free": "Za darmo",
+    "members": "Dla członków",
+    "libraryEmpty": "Biblioteka jest jeszcze pusta."
+  },
+  "en": {
+    "lessons": [
+      "lesson",
+      "lessons",
+      "lessons"
+    ],
+    "parts": [
+      "part",
+      "parts",
+      "parts"
+    ],
+    "hours": "h",
+    "minutes": "min",
+    "freePreview": "Free preview",
+    "regularPrice": "Regular price",
+    "lowestPrice": "Lowest price in the 30 days before the reduction",
+    "minPeople": "min. {n} people",
+    "choose": "— choose —",
+    "formInvalid": "Please correct the marked fields.",
+    "sendFailed": "The form could not be sent. Please try again.",
+    "tooMany": "Too many attempts. Please try again later.",
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "The text is too long.",
+      "email": "Enter a valid email address.",
+      "number": "Enter a number from 1 to 1000.",
+      "option": "Choose one of the options.",
+      "consent": "Consent is required."
+    },
+    "mailSubject": "New inquiry: {page}",
+    "mailIntro": "Someone sent the form on the page \"{page}\".",
+    "free": "Free",
+    "members": "Members",
+    "libraryEmpty": "The library is empty for now."
+  }
+}

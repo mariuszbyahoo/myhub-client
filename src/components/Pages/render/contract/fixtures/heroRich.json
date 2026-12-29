@@ -1,0 +1,43 @@
+{
+  "section": {
+    "type": "hero",
+    "anchorId": "intro",
+    "heading": "Welcome home",
+    "subheading": "A **live** site, see [the library](/library)",
+    "eyebrow": "Live showcase",
+    "titleStyle": "solid",
+    "cta": {
+      "label": "Browse the library",
+      "mode": "ExternalUrl",
+      "target": "/library"
+    },
+    "secondaryCta": {
+      "label": "Watch the tour",
+      "mode": "ScrollToSection",
+      "sectionAnchor": "tour"
+    },
+    "media": {
+      "imageUrl": "/brand/hero.jpg",
+      "alt": "A screenshot of the library"
+    },
+    "appearance": {
+      "align": "left",
+      "padding": "compact"
+    }
+  },
+  "text": "Live showcase Welcome home A live site, see the library Browse the library Watch the tour",
+  "links": [
+    [
+      "the library",
+      "/library"
+    ],
+    [
+      "Browse the library",
+      "/library"
+    ],
+    [
+      "Watch the tour",
+      "#tour"
+    ]
+  ]
+}

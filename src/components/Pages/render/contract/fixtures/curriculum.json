@@ -1,0 +1,31 @@
+{
+  "section": {
+    "type": "curriculum",
+    "heading": "Plan",
+    "summary": "All of it",
+    "showTotals": true,
+    "parts": [
+      {
+        "title": "P1",
+        "description": "D",
+        "lessons": [
+          {
+            "title": "L1",
+            "durationMinutes": 50,
+            "isPreview": true
+          },
+          {
+            "title": "L2",
+            "durationMinutes": 25
+          }
+        ]
+      },
+      {
+        "title": "P2",
+        "lessons": []
+      }
+    ]
+  },
+  "text": "Plan All of it 2 parts • 2 lessons • 1 h 15 min P1 2 lessons D L1 Free preview 50 min L2 25 min P2 0 lessons",
+  "links": []
+}

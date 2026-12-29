@@ -1,0 +1,20 @@
+{
+  "name": "myhub-e2e-telemetry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright performance+telemetry harness for 2D HLS playback (schema-versioned JSON for a later pandas pipeline).",
+  "scripts": {
+    "playback": "node playback-telemetry.mjs",
+    "test": "playwright test",
+    "test:list": "playwright test --list",
+    "test:auth": "playwright test --config auth-smoke/playwright.config.js",
+    "test:unit": "node --test unit/mail.test.js unit/env.test.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "imapflow": "^2.12.4",
+    "otplib": "^13.6.0",
+    "playwright": "^1.48.0"
+  }
+}

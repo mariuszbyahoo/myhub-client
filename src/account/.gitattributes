@@ -1,0 +1,2 @@
+# The manifest hashes bytes: keep LF in every checkout, whatever core.autocrlf says.
+* text eol=lf

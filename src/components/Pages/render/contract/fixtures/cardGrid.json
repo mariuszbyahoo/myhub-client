@@ -1,0 +1,22 @@
+{
+  "section": {
+    "type": "cardGrid",
+    "columns": 2,
+    "cards": [
+      {
+        "heading": "⚡ Energy",
+        "items": [
+          "a",
+          "b"
+        ],
+        "note": "n"
+      },
+      {
+        "heading": "Water",
+        "items": []
+      }
+    ]
+  },
+  "text": "⚡ Energy a b n Water",
+  "links": []
+}

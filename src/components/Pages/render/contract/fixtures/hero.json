@@ -1,0 +1,30 @@
+{
+  "section": {
+    "type": "hero",
+    "anchorId": "start",
+    "heading": "First line",
+    "titleSecondLine": "Second line",
+    "subheading": "Read ==this== or [sign up](#signup)",
+    "badge": "New",
+    "priceLabel": "997 zł",
+    "variant": "default",
+    "overlayStrength": 60,
+    "backgroundImageKey": "/brand/a.jpg",
+    "cta": {
+      "label": "Watch",
+      "mode": "ExternalUrl",
+      "target": "/library"
+    }
+  },
+  "text": "New First line Second line Read this or sign up 997 zł Watch",
+  "links": [
+    [
+      "sign up",
+      "#signup"
+    ],
+    [
+      "Watch",
+      "/library"
+    ]
+  ]
+}

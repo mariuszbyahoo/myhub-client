@@ -1,0 +1,50 @@
+/* Self-contained styles for the /about promo carousel. Kept out of myhub.css so this screen's rules
+   stay local to the component. */
+/* Match the .mh-content-page column (max-width 680px, centered) so the player spans the full width of the
+   about content column and aligns with the prose below. */
+.wrap {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+.rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+/* Each promo fills the full column width; multiple promos page horizontally via scroll-snap. */
+.item {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: start;
+}
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+  display: block;
+}
+.adminBar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.adminBtn {
+  width: 34px;
+  height: 24px;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 6px;
+  background: rgba(128, 128, 128, 0.12);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+.adminBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

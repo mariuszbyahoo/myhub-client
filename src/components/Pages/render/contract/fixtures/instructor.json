@@ -1,0 +1,35 @@
+{
+  "section": {
+    "type": "instructor",
+    "heading": "Who",
+    "name": "Jan Nowak",
+    "role": "Trainer",
+    "bio": "One\n\nTwo",
+    "highlights": [
+      "h1",
+      "h2"
+    ],
+    "links": [
+      {
+        "label": "Site",
+        "url": "https://example.com/"
+      },
+      {
+        "label": "More",
+        "url": "/about"
+      }
+    ]
+  },
+  "text": "Who Jan Nowak Trainer One Two h1 h2 Site More",
+  "links": [
+    [
+      "Site",
+      "https://example.com/",
+      "_blank"
+    ],
+    [
+      "More",
+      "/about"
+    ]
+  ]
+}

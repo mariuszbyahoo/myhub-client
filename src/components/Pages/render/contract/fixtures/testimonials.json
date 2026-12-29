@@ -1,0 +1,16 @@
+{
+  "section": {
+    "type": "testimonials",
+    "heading": "T",
+    "items": [
+      {
+        "quote": "Q",
+        "author": "A",
+        "role": "R",
+        "meta": "owczarek, 3 lata"
+      }
+    ]
+  },
+  "text": "T Q A R owczarek, 3 lata",
+  "links": []
+}

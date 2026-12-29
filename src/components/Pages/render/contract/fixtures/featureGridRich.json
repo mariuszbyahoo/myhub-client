@@ -1,0 +1,44 @@
+{
+  "section": {
+    "type": "featureGrid",
+    "heading": "Three things",
+    "items": [
+      {
+        "title": "Watch",
+        "body": "Free films play at once.",
+        "badge": "1",
+        "note": "Test mode, nothing is charged.",
+        "link": {
+          "url": "/library",
+          "label": "Open the library"
+        }
+      },
+      {
+        "title": "Talk",
+        "body": "Book a call.",
+        "badge": "2",
+        "link": {
+          "url": "https://example.com/call",
+          "label": "Book a call"
+        }
+      },
+      {
+        "title": "Read",
+        "body": "No link here.",
+        "icon": "📖"
+      }
+    ]
+  },
+  "text": "Three things 1 Watch Free films play at once. Test mode, nothing is charged. Open the library → 2 Talk Book a call. Book a call → 📖 Read No link here.",
+  "links": [
+    [
+      "1 Watch Free films play at once. Test mode, nothing is charged. Open the library →",
+      "/library"
+    ],
+    [
+      "2 Talk Book a call. Book a call →",
+      "https://example.com/call",
+      "_blank"
+    ]
+  ]
+}

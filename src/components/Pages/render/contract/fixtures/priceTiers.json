@@ -1,0 +1,23 @@
+{
+  "section": {
+    "type": "priceTiers",
+    "heading": "Away",
+    "note": "N",
+    "tiers": [
+      {
+        "label": "to 100 km",
+        "minPeople": 10,
+        "price": 275,
+        "currency": "PLN",
+        "suffix": "per person"
+      },
+      {
+        "label": "far",
+        "price": 1440.5,
+        "currency": "USD"
+      }
+    ]
+  },
+  "text": "Away to 100 km min. 10 people 275 zł per person far 1440,50 USD N",
+  "links": []
+}

@@ -1,0 +1,457 @@
+/* In-app CSR Section Engine renderer (/p/:slug). Renders inside MyHubShell's content area, so styles are
+   modest, self-contained, and theme-neutral (they sit on the app's content background). Global `pt-*`
+   classes (not a CSS module) so the section components can share them. */
+
+/* Page design tokens, the same as the API's layout (_MarketingLayout.cshtml): type scale, container, rhythm, card. */
+.pt-page {
+  --pt-fs-display: clamp(40px, 4.6vw, 64px);
+  --pt-fs-h2: 32px;
+  --pt-fs-h3: 22px;
+  --pt-fs-body: 16px;
+  --pt-fs-lead: 19px;
+  --pt-max: 1120px;
+  --pt-space: 72px;
+  --pt-radius: 14px;
+  --pt-card-pad: 26px;
+  width: 100%;
+}
+.pt-page h1, .pt-page h2, .pt-page h3 { color: var(--c-text); line-height: 1.2; font-weight: 700; }
+.pt-page h1 { font-size: var(--pt-fs-display); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; }
+.pt-page h2 { font-size: var(--pt-fs-h2); letter-spacing: -0.02em; }
+.pt-page h3 { font-size: var(--pt-fs-h3); }
+.pt-page p { font-size: var(--pt-fs-body); }
+.pt-page .pt-msg h1, .pt-page.pt-msg h1 { font-size: 2rem; }
+.pt-page :focus-visible { outline: 3px solid var(--c-text); outline-offset: 3px; border-radius: 6px; }
+
+.pt-wrap {
+  max-width: var(--pt-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pt-msg {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.pt-muted {
+  opacity: 0.7;
+}
+
+/* Sections share one rhythm: two neighbours' padding add up to --pt-space (72px). */
+.pt-section {
+  padding: var(--pt-pad, calc(var(--pt-space) / 2)) 0;
+}
+.pt-section h2 {
+  margin: 0 0 20px;
+}
+
+/* Hero */
+.pt-hero {
+  padding: 64px 0;
+  text-align: center;
+}
+.pt-hero.pt-hero-bg {
+  --pt-hero-scrim: color-mix(in srgb, var(--c-surface-0) 72%, transparent);
+  background-image: linear-gradient(var(--pt-hero-scrim), var(--pt-hero-scrim)), var(--pt-hero-img);
+  background-size: cover;
+  background-position: center;
+  color: var(--c-text);
+  border-radius: 12px;
+}
+.pt-hero h1 {
+  margin: 0 0 12px;
+}
+@media (max-width: 720px) {
+  .pt-hero.pt-hero-bg {
+    background-image: linear-gradient(var(--pt-hero-scrim), var(--pt-hero-scrim)),
+      var(--pt-hero-img-mobile, var(--pt-hero-img));
+  }
+}
+/* The instance's own hero picture (branding): tall enough to show it, text beside the subject on wide screens
+   and under it on phones, so the scrim only has to cover the text. */
+.pt-hero.pt-hero-bg.pt-hero-brand {
+  --pt-hero-strong: color-mix(in srgb, var(--c-surface-0) 92%, transparent);
+  --pt-hero-weak: color-mix(in srgb, var(--c-surface-0) 10%, transparent);
+  display: flex;
+  align-items: center;
+  min-height: clamp(360px, 38vw, 560px);
+  text-align: left;
+  background-image: linear-gradient(to right, var(--pt-hero-strong) 15%, var(--pt-hero-weak) 65%), var(--pt-hero-img);
+  background-position: center 25%;
+}
+.pt-hero-brand .pt-wrap { width: 100%; }
+@media (max-width: 720px) {
+  .pt-hero.pt-hero-bg.pt-hero-brand {
+    align-items: flex-end;
+    min-height: 480px;
+    padding: 24px 0;
+    background-image: linear-gradient(to top, var(--pt-hero-strong) 25%, var(--pt-hero-weak) 65%),
+      var(--pt-hero-img-mobile, var(--pt-hero-img));
+    background-position: center top;
+  }
+}
+/* Hero, Compact variant (KAN-125): a one-row banner — heading left, CTA right, no background image. */
+.pt-hero-compact {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.pt-hero-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pt-hero-bar h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.pt-page p.pt-sub {
+  font-size: var(--pt-fs-lead);
+  line-height: 1.55;
+  color: var(--c-text-1);
+  max-width: 30em;
+  margin: 0 auto 24px;
+}
+.pt-eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-gold); }
+.pt-hero-media { margin: 28px 0 0; }
+.pt-hero-media img { display: block; max-width: 100%; height: auto; border-radius: var(--pt-radius); border: 1px solid var(--c-border); }
+.pt-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: center; margin-top: 8px; }
+.pt-page a.pt-linkbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; color: var(--c-text); text-decoration: none; }
+.pt-page a.pt-linkbtn:hover { color: var(--c-gold-hover); text-decoration: none; }
+
+/* CTA button — plain link styled as a button (Phase 1). */
+.pt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  background: var(--pt-accent, var(--c-gold));
+  color: var(--pt-on-accent, var(--c-on-gold-label));
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+.pt-btn:hover { background: var(--pt-accent-hover, var(--c-gold-hover)); filter: brightness(1.05); }
+
+/* The button is a link, and the theme's link colour (body.brand-myhub a) outranks .pt-btn. */
+body.brand-myhub a.pt-btn,
+body.brand-myhub a.pt-btn:hover { color: var(--pt-on-accent, var(--c-on-gold-label)); }
+
+/* CTA banner: band (default, as before), card (raised, accent border) or plain; stacked or inline. */
+.pt-cta { text-align: center; }
+.pt-cta-band { background: var(--c-surface-1); border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
+.pt-cta-card .pt-cta-box { background: var(--c-surface-2); border: 1px solid var(--c-gold); border-radius: 16px; padding: 40px; }
+.pt-cta h2 { margin: 0 0 10px; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; font-weight: 800; }
+.pt-page .pt-cta p.pt-sub { font-size: 17px; max-width: 620px; margin: 0 auto 24px; }
+.pt-cta-inline { text-align: left; }
+.pt-cta-inline .pt-cta-box { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; }
+.pt-cta-inline .pt-cta-text { flex: 1 1 380px; min-width: 0; }
+.pt-page .pt-cta-inline p.pt-sub { margin: 0; max-width: none; }
+.pt-cta-inline .pt-actions { margin: 0; justify-content: flex-start; }
+.pt-cta:not(.pt-cta-inline) .pt-actions { margin-top: 0; }
+
+/* Feature grid: equal-height cards; a card with a link is one <a> */
+.pt-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.pt-feature { display: flex; flex-direction: column; gap: 12px; background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: var(--pt-radius); padding: var(--pt-card-pad); color: var(--c-text-1); }
+.pt-feature-icon { font-size: 1.8rem; }
+.pt-feature h3 { margin: 0; }
+.pt-feature p { margin: 0; line-height: 1.55; }
+.pt-feature-badge { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-gold); color: var(--c-on-gold); font-weight: 800; font-size: 16px; }
+.pt-page .pt-feature p.pt-feature-note { font-size: 14px; line-height: 1.5; background: var(--c-surface-0); border: 1px solid var(--c-border); border-radius: 8px; padding: 10px 12px; }
+.pt-feature-cta { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--c-gold); }
+.pt-page a.pt-feature-link { text-decoration: none; color: var(--c-text-1); transition: border-color 0.15s, transform 0.15s; }
+.pt-page a.pt-feature-link:hover { border-color: var(--c-gold); transform: translateY(-3px); color: var(--c-text-1); text-decoration: none; }
+
+/* Image, columns, library preview */
+.pt-figure { margin: 0; }
+.pt-figure img { display: block; max-width: 100%; height: auto; border-radius: var(--pt-radius); }
+.pt-figure figcaption { color: var(--c-text-2); font-size: 0.9rem; margin-top: 8px; }
+.pt-columns-grid { display: grid; grid-template-columns: var(--pt-cols); gap: var(--pt-gap, 32px); align-items: start; }
+.pt-gap-small { --pt-gap: 16px; } .pt-gap-normal { --pt-gap: 32px; } .pt-gap-large { --pt-gap: 48px; }
+.pt-valign-center .pt-columns-grid { align-items: center; } .pt-valign-bottom .pt-columns-grid { align-items: end; }
+.pt-col { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+/* A block in a column is in its column, not in the page container. */
+.pt-col .pt-wrap { max-width: none; padding: 0; }
+.pt-col .pt-section { padding: 0; }
+.pt-col .pt-hero { padding: 0; background: none; border: 0; text-align: left; }
+.pt-col .pt-hero .pt-actions { justify-content: flex-start; }
+.pt-col .pt-hero .pt-sub { margin-left: 0; }
+@media (max-width: 720px) {
+  .pt-columns-grid { grid-template-columns: minmax(0, 1fr); }
+  .pt-mobile-reversed .pt-columns-grid { display: flex; flex-direction: column-reverse; }
+}
+.pt-library-panel { background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: 16px; padding: 18px; }
+.pt-section .pt-library-head { font-size: 15px; letter-spacing: 0; margin: 0 0 14px; }
+.pt-library-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pt-page a.pt-library-tile { display: flex; flex-direction: column; gap: 6px; min-height: 44px; color: var(--c-text-1); text-decoration: none; }
+.pt-library-tile img, .pt-library-poster { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: linear-gradient(135deg, var(--c-border-2), var(--c-border)); }
+.pt-library-title { font-size: 13px; line-height: 1.3; }
+.pt-library-badge { font-size: 12px; font-weight: 700; }
+.pt-is-free { color: color-mix(in srgb, var(--c-success) 55%, var(--c-text)); } .pt-is-members { color: var(--c-gold); }
+.pt-page a.pt-library-tile:hover .pt-library-title { color: var(--c-text); }
+.pt-library-empty { margin: 0; }
+@media (max-width: 480px) { .pt-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Common style options (section.style): classes on the section's wrapper */
+.pt-align-left { text-align: left; } .pt-align-center { text-align: center; }
+.pt-align-center .pt-actions { justify-content: center; } .pt-align-left .pt-actions { justify-content: flex-start; }
+.pt-align-left .pt-sub, .pt-align-left .pt-hero-media { margin-left: 0; } .pt-align-center .pt-sub { margin-left: auto; margin-right: auto; }
+.pt-pad-compact { --pt-pad: 12px; --pt-card-pad: 16px; } .pt-pad-spacious { --pt-pad: 64px; --pt-card-pad: 40px; }
+.pt-w-narrow { --pt-max: 720px; } .pt-w-wide { --pt-max: 1360px; }
+.pt-bg-band { background: var(--c-surface-1); border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
+.pt-bg-card > .pt-section, .pt-bg-accent > .pt-section {
+  width: min(100% - 48px, calc(var(--pt-max) - 48px)); margin: 0 auto;
+  background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: var(--pt-radius); padding: var(--pt-card-pad);
+}
+.pt-bg-accent > .pt-section { border-color: var(--c-gold); border-radius: 16px; }
+.pt-bg-card > .pt-section > .pt-wrap, .pt-bg-accent > .pt-section > .pt-wrap { padding: 0; max-width: none; }
+.pt-bg-card, .pt-bg-accent { padding: var(--pt-pad, calc(var(--pt-space) / 2)) 0; }
+.pt-col .pt-bg-card > .pt-section, .pt-col .pt-bg-accent > .pt-section { width: auto; }
+.pt-col .pt-bg-card, .pt-col .pt-bg-accent { padding: 0; }
+.pt-page > .pt-block:first-child > .pt-section:not(.pt-hero) { padding-top: 40px; }
+
+/* Pricing */
+.pt-tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.pt-tier {
+  border: 1px solid var(--pt-line, rgba(128, 128, 128, 0.3));
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.pt-price { font-size: 2rem; font-weight: 700; margin: 8px 0 16px; }
+.pt-period { font-size: 1rem; font-weight: 400; opacity: 0.7; }
+.pt-tier-features { list-style: none; padding: 0; margin: 0 0 16px; }
+.pt-tier-features li { padding: 6px 0; border-bottom: 1px solid var(--pt-line, rgba(128, 128, 128, 0.15)); }
+
+/* Testimonials */
+.pt-quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.pt-quote { margin: 0; padding: 20px; border-left: 3px solid var(--pt-accent, var(--c-gold)); }
+.pt-quote blockquote { margin: 0 0 12px; font-style: italic; }
+.pt-quote-author { font-weight: 600; }
+.pt-quote-role { display: block; opacity: 0.7; font-size: 0.9rem; }
+
+/* FAQ */
+.pt-faq-item { border-bottom: 1px solid var(--pt-line, rgba(128, 128, 128, 0.2)); padding: 12px 0; }
+.pt-faq-item summary { cursor: pointer; font-weight: 600; }
+.pt-faq-answer { padding-top: 8px; opacity: 0.9; }
+
+/* Footer section */
+.pt-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+}
+.pt-footer-col ul { list-style: none; padding: 0; margin: 0; }
+.pt-footer-col li { padding: 4px 0; }
+.pt-footer-copy { margin-top: 24px; opacity: 0.7; font-size: 0.9rem; }
+
+/* Logo strip */
+.pt-logos { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; }
+.pt-logo { max-height: 48px; width: auto; object-fit: contain; }
+
+/* Gallery */
+.pt-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.pt-gallery-item { margin: 0; }
+.pt-gallery-item img { width: 100%; height: auto; border-radius: 8px; display: block; }
+.pt-gallery-item figcaption { font-size: 0.85rem; opacity: 0.75; margin-top: 4px; }
+
+/* Video showcase — each promo fills the content column at 16:9.
+   BUG-6: this used to be `flex: 0 0 320px; max-width: 320px`, which pinned every player to a fixed
+   320px at EVERY viewport width, so the /about promo sat in a small box instead of spanning the
+   column. These rules mirror the About carousel's own .rail/.item/.video (PromoCarousel.module.css),
+   which already sizes promos correctly — the in-app renderer was the odd one out. */
+.pt-showcase-rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  /* Multiple promos page horizontally one-per-view instead of shrinking each below column width. */
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.pt-showcase-item {
+  flex: 0 0 100%;
+  width: 100%;
+  /* Flex children default to min-width:auto; without this the video's intrinsic width can force the
+     item wider than the column and produce horizontal overflow on narrow windows. */
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.pt-showcase-item video {
+  width: 100%;
+  height: auto;
+  /* Height follows width, so it scales with the column and leaves no letterbox gap. */
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 8px;
+  background: #000;
+}
+
+/* Tiles: cards that link to an external page. */
+.pt-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.pt-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--pt-line, rgba(128, 128, 128, 0.3));
+  border-radius: 12px;
+  background: var(--c-surface-1, transparent);
+}
+.pt-tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.pt-tile h3 { margin: 0; font-size: 1.15rem; }
+.pt-tile-price { margin: 0; font-size: 1.3rem; font-weight: 700; }
+.pt-tile .pt-btn { margin-top: auto; }
+
+/* Embed (sandboxed iframe). Wider than prose sections: embedded apps are usually dense. */
+.pt-embed-wrap { max-width: min(1600px, 100%); }
+.pt-embed-figure { margin: 16px 0 0; }
+.pt-embed-frame { width: 100%; border: 1px solid var(--pt-line, rgba(127, 127, 127, 0.35)); border-radius: 8px; display: block; background: var(--pt-frame, var(--c-surface-0)); }
+.pt-embed-figure figcaption { font-size: 0.85rem; opacity: 0.75; margin-top: 6px; }
+.pt-embed-invalid { opacity: 0.75; font-style: italic; }
+
+/* ── Page theme and layout ───────────────────────────────────────────────────────
+   The page's variables sit on .pt-themed. The --pt-* set is declared again here because the one on <body> was
+   already computed from the instance's colours. The margins undo the shell's padding. */
+.pt-themed {
+  --pt-accent: var(--c-gold);
+  --pt-accent-hover: var(--c-gold-hover);
+  --pt-on-accent: var(--c-on-gold-label);
+  --pt-line: var(--c-border);
+  --pt-frame: var(--c-surface-0);
+  width: auto;
+  min-height: 70vh;
+  margin: calc(-1 * var(--mh-pad-t, 0px)) calc(-1 * var(--mh-pad-x, 0px)) calc(-1 * var(--mh-pad-b, 0px));
+  background: var(--c-surface-0);
+  color: var(--c-text-1);
+  font-family: var(--font-body);
+}
+.pt-themed h1, .pt-themed h2, .pt-themed h3 { color: var(--c-text); }
+/* The accent is a fill colour; as link text on a light page it would be too pale. */
+body.brand-myhub .pt-themed a:not(.pt-btn):not(.pt-ui):hover { color: var(--c-info); text-decoration: underline; }
+.pt-landing .pt-wrap { max-width: 680px; }
+.pt-landing .pt-section { padding: 28px 0; }
+.pt-landing { font-size: 1.1rem; line-height: 1.7; }
+.pt-anchor { scroll-margin-top: 72px; }
+.pt-page mark { background: var(--pt-accent, var(--c-gold)); color: var(--pt-on-accent, var(--c-on-gold-label)); padding: 0 0.25em; border-radius: 3px; }
+
+/* Hero additions */
+.pt-badge { display: inline-block; margin: 0 0 1em; padding: 4px 14px; border-radius: 999px; background: var(--pt-accent, var(--c-gold)); color: var(--pt-on-accent, var(--c-on-gold-label)); font-weight: 700; font-size: 0.9rem; }
+.pt-hero-price { font-size: 1.3rem; font-weight: 700; }
+.pt-hero .pt-title-two { line-height: 1.1; overflow-wrap: anywhere; }
+.pt-title-two span { display: block; }
+@supports (-webkit-text-stroke: 1px black) {
+  /* Filled in the background's colour over the stroke: variable fonts draw overlapping contours, which show through. */
+  .pt-title-outline { color: var(--c-surface-0); -webkit-text-stroke: 3px var(--c-text); paint-order: stroke fill; }
+  .pt-hero-overlay .pt-title-outline { color: var(--c-primary); -webkit-text-stroke-color: var(--c-on-primary); }
+}
+.pt-hero.pt-hero-bg.pt-hero-overlay {
+  --pt-hero-scrim: color-mix(in srgb, var(--c-primary) var(--pt-hero-strength), transparent);
+  border-radius: 0;
+}
+.pt-hero.pt-hero-overlay, .pt-hero.pt-hero-overlay h1, .pt-hero.pt-hero-overlay a { color: var(--c-on-primary); }
+.pt-page .pt-hero-overlay p.pt-sub { color: var(--c-on-primary); }
+.pt-hero.pt-hero-letter { text-align: left; padding: 56px 0 16px; }
+.pt-hero-letter h1 { line-height: 1.1; overflow-wrap: anywhere; }
+.pt-hero-letter .pt-actions { justify-content: flex-start; }
+.pt-hero-letter .pt-sub { margin-left: 0; }
+.pt-bar { border-left: 6px solid var(--pt-accent, var(--c-gold)); padding-left: 18px; margin: 24px 0 0; }
+
+/* Separator, callout, offer, instructor */
+.pt-separator { padding: 24px 0; text-align: center; color: var(--pt-accent, var(--c-gold)); letter-spacing: 0.4em; }
+.pt-separator hr { border: 0; border-top: 1px solid var(--c-border-2); }
+.pt-callout { --pt-tone: var(--c-info); display: flex; gap: 16px; padding: 20px 24px; border: 2px solid var(--pt-tone); border-radius: 12px; background: color-mix(in srgb, var(--pt-tone) 12%, var(--c-surface-0)); }
+.pt-callout.pt-callout h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.pt-callout p:last-child { margin-bottom: 0; }
+.pt-callout-guarantee { --pt-tone: var(--pt-accent, var(--c-gold)); }
+.pt-callout-access { --pt-tone: var(--c-success); }
+.pt-callout-warning { --pt-tone: var(--c-error); }
+.pt-callout-icon { font-size: 1.8rem; line-height: 1; }
+.pt-offer-card { border: 2px solid var(--pt-accent, var(--c-gold)); border-radius: 14px; padding: 32px 24px; background: var(--c-surface-1); text-align: center; }
+.pt-offer-card ul { display: inline-block; text-align: left; }
+.pt-offer-price { font-size: 2.6rem; font-weight: 800; color: var(--c-text); margin: 0; }
+.pt-offer-lowest, .pt-offer-regular, .pt-offer-note { color: var(--c-text-2); font-size: 0.95rem; }
+.pt-offer-card .pt-btn { font-size: 1.15rem; padding: 18px 34px; }
+.pt-instructor-card { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.pt-instructor-card > div { flex: 1 1 280px; }
+.pt-instructor-card img { width: 180px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.pt-instructor-card h3 { font-size: 1.25rem; margin: 0 0 8px; }
+.pt-instructor-role { color: var(--c-text-2); font-weight: 600; }
+
+/* Curriculum */
+.pt-curriculum-totals { font-weight: 600; }
+.pt-part { border: 1px solid var(--c-border); border-radius: 10px; padding: 0 18px; margin: 10px 0; background: var(--c-surface-1); }
+.pt-part summary { cursor: pointer; padding: 14px 0; font-weight: 700; color: var(--c-text); }
+.pt-part-count, .pt-lesson-time { color: var(--c-text-2); font-weight: 400; font-size: 0.9rem; }
+.pt-lesson-preview { font-size: 0.8rem; border: 1px solid var(--c-border-2); border-radius: 999px; padding: 1px 10px; }
+
+/* Stationary training */
+.pt-band { background: var(--c-primary); padding: 20px 0; }
+.pt-band h2 { color: var(--c-on-primary); margin: 0; text-align: center; font-family: var(--font-display); font-size: clamp(1.1rem, 3.4vw, 1.6rem); }
+.pt-facts ul { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; margin: 0; padding: 0; }
+.pt-facts li { padding: 4px 24px; border-left: 1px solid var(--c-border-2); color: var(--c-text); }
+.pt-facts li:first-child { border-left: 0; }
+.pt-fact-label { display: block; font-size: 0.85rem; color: var(--c-text-2); }
+.pt-card-grid { display: grid; gap: 20px; grid-template-columns: repeat(var(--pt-columns), minmax(0, 1fr)); }
+.pt-card { background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: var(--pt-radius); padding: var(--pt-card-pad); }
+.pt-card h3 { font-size: 1.15rem; margin: 0 0 12px; }
+.pt-card-note, .pt-ptier-note, .pt-ptier-min { color: var(--c-text-2); font-size: 0.95rem; }
+.pt-price-tiers ul { list-style: none; margin: 0; padding: 0; }
+.pt-price-tiers li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--c-border); }
+.pt-ptier-label { font-weight: 700; color: var(--c-text); }
+.pt-ptier-price { margin-left: auto; }
+.pt-ptier-price strong { font-size: 1.3rem; color: var(--c-text); }
+
+/* Inquiry form */
+.pt-form { display: grid; gap: 16px; max-width: 640px; }
+.pt-field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.pt-field input:not([type="checkbox"]), .pt-field select, .pt-field textarea { width: 100%; padding: 11px 12px; font: inherit; color: var(--c-text); background: var(--c-surface-1); border: 1px solid var(--c-text-3); border-radius: 8px; }
+.pt-field [aria-invalid="true"] { border-color: var(--c-error); }
+.pt-field-consent label { display: flex; gap: 10px; font-weight: 400; }
+.pt-field-consent input { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.pt-field-error, .pt-form-error { margin: 4px 0 0; color: var(--c-text); border-left: 4px solid var(--c-error); padding-left: 8px; }
+.pt-form-ok { border: 2px solid var(--c-success); border-radius: 10px; padding: 18px; }
+.pt-form .pt-btn { justify-self: start; padding: 14px 30px; }
+.pt-form .pt-btn:disabled { opacity: 0.6; cursor: default; }
+.pt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+@media (max-width: 720px) {
+  .pt-card-grid { grid-template-columns: 1fr; }
+  .pt-facts li { border-left: 0; width: 100%; text-align: center; }
+  .pt-ptier-price { margin-left: 0; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-page a.pt-feature-link { transition: none; }
+  .pt-page a.pt-feature-link:hover { transform: none; }
+}

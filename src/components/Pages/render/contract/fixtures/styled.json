@@ -1,0 +1,16 @@
+{
+  "section": {
+    "type": "richText",
+    "anchorId": "styled",
+    "heading": "Styled",
+    "body": "Band, spacious, centred, wide.",
+    "appearance": {
+      "background": "band",
+      "padding": "spacious",
+      "align": "center",
+      "width": "wide"
+    }
+  },
+  "text": "Styled Band, spacious, centred, wide.",
+  "links": []
+}

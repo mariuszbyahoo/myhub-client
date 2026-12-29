@@ -1,0 +1,44 @@
+.siteContainer {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Full viewport height */
+  }
+  
+  .contentWrap {
+    flex: 1; /* This will allow the content to expand and push the footer down */
+  }
+  
+  .footer {
+    position: sticky; /* Changed from absolute to sticky */
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1%;
+    margin-top: 1%;
+    background-color: var(--c-surface-0);
+    color: var(--c-text-1);
+    border-top: 3px solid var(--c-border-2);
+  }
+
+/* The instance's own call to action (branding.footer.cta): small, beside the legal links. */
+.footer .cta {
+    margin-right: auto;
+    color: var(--c-text-2);
+    font-size: 0.8rem;
+}
+
+.footer .links {
+  display: flex;
+  justify-content: center;
+  flex-grow: 1; 
+}
+
+.footer .links a {
+  margin: 0 10px;
+  color: var(--c-info);
+}
+
+.boxShadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+  }

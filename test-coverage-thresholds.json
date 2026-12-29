@@ -1,0 +1,12 @@
+{
+  "description": "Coverage gate for the PR checks (docs/testing.md). line.minimum is the measured line coverage rounded down to a whole percent; the checks fail below it. Raise it after each test backfill batch; never lower it. line.target is the goal.",
+  "line": {
+    "minimum": 72,
+    "target": 95
+  },
+  "baseline": {
+    "measured": "2026-12-23",
+    "lines": "4312 / 6041 = 71.37 %",
+    "branches": "3348 / 4958 = 67.52 %"
+  }
+}

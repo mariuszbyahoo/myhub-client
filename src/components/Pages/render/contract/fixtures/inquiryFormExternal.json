@@ -1,0 +1,18 @@
+{
+  "section": {
+    "type": "inquiryForm",
+    "mode": "external",
+    "heading": "Sign up",
+    "intro": "Elsewhere.",
+    "externalUrl": "https://example.com/form",
+    "buttonLabel": "Open"
+  },
+  "text": "Sign up Elsewhere. Open",
+  "links": [
+    [
+      "Open",
+      "https://example.com/form",
+      "_blank"
+    ]
+  ]
+}

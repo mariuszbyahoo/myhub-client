@@ -1,0 +1,15 @@
+{
+  "section": {
+    "type": "richText",
+    "heading": "H",
+    "body": "One **bold** and ==marked==.\n\n- **A** first\n- second [site](https://example.com/x)\n\n1. one\n2. two\n\nNot a [link](javascript:alert(1)) <script>x</script>"
+  },
+  "text": "H One bold and marked . A first second site one two Not a [link](javascript:alert(1)) <script>x</script>",
+  "links": [
+    [
+      "site",
+      "https://example.com/x",
+      "_blank"
+    ]
+  ]
+}

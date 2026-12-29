@@ -1,0 +1,32 @@
+{
+  "section": {
+    "type": "tiles",
+    "heading": "T",
+    "items": [
+      {
+        "title": "Here",
+        "priceLabel": "",
+        "ctaLabel": "Go",
+        "url": "/p/x"
+      },
+      {
+        "title": "There",
+        "priceLabel": "1 zł",
+        "ctaLabel": "Out",
+        "url": "https://example.com/"
+      }
+    ]
+  },
+  "text": "T Here Go There 1 zł Out",
+  "links": [
+    [
+      "Go",
+      "/p/x"
+    ],
+    [
+      "Out",
+      "https://example.com/",
+      "_blank"
+    ]
+  ]
+}

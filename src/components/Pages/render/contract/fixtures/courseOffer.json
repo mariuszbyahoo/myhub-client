@@ -1,0 +1,28 @@
+{
+  "section": {
+    "type": "courseOffer",
+    "courseName": "Course",
+    "courseDescription": "About it",
+    "price": 12997,
+    "currency": "PLN",
+    "regularPrice": 13497.5,
+    "lowestPrice30Days": 12997,
+    "features": [
+      "f1"
+    ],
+    "note": "Once",
+    "cta": {
+      "label": "Buy ❯❯",
+      "mode": "ExternalUrl",
+      "target": "https://example.com/buy"
+    }
+  },
+  "text": "Course About it Regular price: 13 497,50 zł 12 997 zł Lowest price in the 30 days before the reduction: 12 997 zł f1 Once Buy ❯❯",
+  "links": [
+    [
+      "Buy ❯❯",
+      "https://example.com/buy",
+      "_blank"
+    ]
+  ]
+}

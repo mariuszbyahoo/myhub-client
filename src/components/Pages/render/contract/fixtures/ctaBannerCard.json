@@ -1,0 +1,31 @@
+{
+  "section": {
+    "type": "ctaBanner",
+    "heading": "Want one?",
+    "subheading": "Your domain, your Stripe.",
+    "variant": "card",
+    "layout": "inline",
+    "cta": {
+      "label": "Get yours",
+      "mode": "ExternalUrl",
+      "target": "https://example.com/start"
+    },
+    "secondaryCta": {
+      "label": "Read more",
+      "mode": "ExternalUrl",
+      "target": "/about"
+    }
+  },
+  "text": "Want one? Your domain, your Stripe. Get yours Read more",
+  "links": [
+    [
+      "Get yours",
+      "https://example.com/start",
+      "_blank"
+    ],
+    [
+      "Read more",
+      "/about"
+    ]
+  ]
+}

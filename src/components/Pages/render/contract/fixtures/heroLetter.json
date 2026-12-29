@@ -1,0 +1,11 @@
+{
+  "section": {
+    "type": "hero",
+    "heading": "Title <b>",
+    "subheading": "Hook",
+    "variant": "letter",
+    "backgroundImageKey": "/brand/a.jpg"
+  },
+  "text": "Title <b> Hook",
+  "links": []
+}

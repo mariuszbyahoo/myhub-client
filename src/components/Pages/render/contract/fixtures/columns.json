@@ -1,0 +1,50 @@
+{
+  "section": {
+    "type": "columns",
+    "anchorId": "split",
+    "ratio": "3:2",
+    "gap": "large",
+    "verticalAlign": "center",
+    "mobile": "stackReversed",
+    "columns": [
+      {
+        "blocks": [
+          {
+            "type": "hero",
+            "heading": "Left title",
+            "subheading": "Left text",
+            "cta": {
+              "label": "Go",
+              "mode": "ExternalUrl",
+              "target": "/library"
+            }
+          },
+          {
+            "type": "richText",
+            "body": "More **text** on the left."
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "type": "image",
+            "imageUrl": "/brand/b.jpg",
+            "alt": "B",
+            "caption": "Right picture"
+          }
+        ]
+      }
+    ],
+    "appearance": {
+      "background": "card"
+    }
+  },
+  "text": "Left title Left text Go More text on the left. Right picture",
+  "links": [
+    [
+      "Go",
+      "/library"
+    ]
+  ]
+}

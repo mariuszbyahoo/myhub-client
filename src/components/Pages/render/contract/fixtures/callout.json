@@ -1,0 +1,15 @@
+{
+  "section": {
+    "type": "callout",
+    "variant": "Warning",
+    "icon": "⚠",
+    "heading": "Condition",
+    "body": "First\n\nSecond **strong**",
+    "items": [
+      "one",
+      "two"
+    ]
+  },
+  "text": "⚠ Condition First Second strong one two",
+  "links": []
+}
