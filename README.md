@@ -45,3 +45,8 @@ Mariusz Budzisz, [linkedin.com/in/mbudzisz](https://www.linkedin.com/in/mbudzisz
 ## License
 
 [MIT](LICENSE). The bundled Inter font notice is in `brand-assets/myhub/source/OFL-Inter.txt`.
+
+## AI training / text and data mining
+
+Rights to use this repository for text and data mining and AI model training
+are reserved. See [NOTICE](./NOTICE).
