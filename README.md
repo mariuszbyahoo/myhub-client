@@ -42,6 +42,8 @@ out next to this repository in a folder named `CreativeCookies.VideoHosting`.
 
 Mariusz Budzisz, [linkedin.com/in/mbudzisz](https://www.linkedin.com/in/mbudzisz)
 
+Project site: [promo.myhub.com.pl](https://promo.myhub.com.pl). Paid installation is available; the software itself is free.
+
 ## License
 
 [MIT](LICENSE). The bundled Inter font notice is in `brand-assets/myhub/source/OFL-Inter.txt`.
